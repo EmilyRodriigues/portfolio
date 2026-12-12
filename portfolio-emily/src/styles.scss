@@ -1,0 +1,130 @@
+
+/* ===================== TEMA LILÁS ===================== */
+:root {
+  --bg: #0b0718;
+  --bg-2: #150e2c;
+  --lilac: #b99cff;
+  --lilac-strong: #9a72ff;
+  --lilac-soft: #ddd0ff;
+  --pink: #ff9fd6;
+  --text: #f4effe;
+  --muted: #a99cc8;
+  --line: rgba(196, 170, 255, 0.16);
+  --glass: rgba(34, 22, 68, 0.48);
+  --glass-strong: rgba(28, 18, 58, 0.78);
+  --radius: 20px;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-hand: 'Caveat', cursive;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+  --nav-h: 68px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  background:
+    radial-gradient(1200px 700px at 50% 20%, rgba(124, 82, 230, 0.28), transparent 65%),
+    radial-gradient(900px 600px at 85% 90%, rgba(255, 140, 210, 0.10), transparent 60%),
+    linear-gradient(180deg, #120b28 0%, var(--bg) 60%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* estrelinhas fixas de fundo */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 72% 12%, #fff6 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 38% 66%, #e6d8ff88 50%, transparent 51%),
+    radial-gradient(1px 1px at 86% 48%, #fff5 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 22% 88%, #fff6 50%, transparent 51%),
+    radial-gradient(1px 1px at 58% 34%, #fff4 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 92% 82%, #e6d8ff77 50%, transparent 51%);
+  background-size: 640px 640px;
+  animation: drift 120s linear infinite;
+}
+@keyframes drift { to { background-position: 640px -640px; } }
+
+::selection { background: var(--lilac); color: #1a0f33; }
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.02; margin: 0; letter-spacing: -0.02em; }
+
+.container { width: min(1180px, 100% - 48px); margin-inline: auto; }
+
+.section-title {
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  em { font-style: italic; color: var(--lilac); font-weight: 500; }
+}
+.hand { font-family: var(--font-hand); color: var(--lilac); font-size: 1.6rem; line-height: 1; }
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 99px;
+  font-size: 0.78rem; font-weight: 500;
+  color: var(--lilac-soft);
+  background: rgba(185, 156, 255, 0.12);
+  border: 1px solid rgba(185, 156, 255, 0.25);
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 24px; border-radius: 99px; border: 0;
+  font-weight: 500; font-size: 0.95rem;
+  background: linear-gradient(135deg, var(--lilac) 0%, var(--lilac-strong) 100%);
+  color: #170c33;
+  box-shadow: 0 10px 30px -10px rgba(154, 114, 255, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform .25s cubic-bezier(.2,.9,.3,1.4), box-shadow .25s;
+  &:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 16px 36px -10px rgba(154, 114, 255, 0.95); }
+  &:active { transform: scale(.97); }
+  &.ghost {
+    background: rgba(185, 156, 255, 0.08);
+    color: var(--text);
+    border: 1px solid var(--line);
+    box-shadow: none;
+    &:hover { background: rgba(185, 156, 255, 0.16); }
+  }
+  svg { width: 18px; height: 18px; }
+}
+
+/* animação de entrada (diretiva appReveal) */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  filter: blur(6px);
+  transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1), filter .9s ease;
+  transition-delay: var(--d, 0s);
+  &.in { opacity: 1; transform: none; filter: none; }
+}
+
+section { position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  html { scroll-behavior: auto; }
+}
